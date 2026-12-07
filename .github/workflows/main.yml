@@ -11,8 +11,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+      - run: unzip -q GodsPlugin.zip
       - run: mvn -B package
+        working-directory: GodsPlugin
       - uses: actions/upload-artifact@v4
         with:
           name: GodsPlugin
-          path: target/GodsPlugin-*.jar
+          path: GodsPlugin/target/GodsPlugin-*.jar
+          
